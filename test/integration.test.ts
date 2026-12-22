@@ -61,9 +61,15 @@ test("works inside pi's editor", { skip: !root }, async () => {
   assert.ok(rendered.includes("<accent>"), "bold is colored");
   assert.ok(rendered.includes("<mdListBullet>"), "markers are colored");
 
-  // Enter still submits
+  // Enter continues the list; on the empty item it leaves the list; then Enter submits.
   let submitted = "";
   ed.onSubmit = (t: string) => (submitted = t);
   ed.handleInput("\r");
-  assert.match(submitted, /three \*\*bold\*\*$/);
+  assert.equal(ed.getText(), "1. one\n2. two\n   1. nested\n3. three **bold**\n4. ");
+  assert.equal(submitted, "");
+  ed.handleInput("\r");
+  assert.equal(ed.getText(), "1. one\n2. two\n   1. nested\n3. three **bold**\n");
+  assert.equal(submitted, "");
+  ed.handleInput("\r");
+  assert.match(submitted, /three \*\*bold\*\*/);
 });

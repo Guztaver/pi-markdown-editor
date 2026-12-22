@@ -4,7 +4,7 @@ Markdown help for [pi](https://github.com/earendil-works/pi)'s prompt editor.
 
 ## Lists
 
-Press the newline key (**Shift+Enter**, or `\` + Enter in terminals without it) on a list line and the next item is already there:
+Press **Enter** (or Shift+Enter, or `\` + Enter) on a list line and the next item is already there:
 
 | You type | Next line starts with |
 | --- | --- |
@@ -15,7 +15,7 @@ Press the newline key (**Shift+Enter**, or `\` + Enter in terminals without it) 
 
 - On an **empty item** the key ends the list (or pops one nesting level if the item is nested).
 - **Tab** with the cursor at the start of an item's text nests it under the previous item; **Backspace** there un-nests it. Anywhere else Tab keeps doing pi's autocomplete.
-- Nothing happens inside fenced code blocks, and plain **Enter still submits**.
+- Nothing happens inside fenced code blocks, and **Enter** on a list line continues it instead of submitting. Enter on an empty item leaves the list; the next Enter submits. Set `"enterContinuesLists": false` in `markdown-editor.json` to make Enter always submit.
 
 ## Colors
 

@@ -24,12 +24,15 @@ interface Look {
 
 interface Config {
   lists: boolean;
+  /** Plain Enter continues a list. Enter on an empty item leaves the list; the next Enter submits. */
+  enterContinuesLists: boolean;
   highlight: boolean;
   styles: Record<keyof Palette, Look>;
 }
 
 const DEFAULTS: Config = {
   lists: true,
+  enterContinuesLists: true,
   highlight: true,
   styles: {
     heading: { color: "mdHeading", bold: true },
@@ -60,6 +63,7 @@ function loadConfig(): Config {
     }
     return {
       lists: user.lists ?? DEFAULTS.lists,
+      enterContinuesLists: user.enterContinuesLists ?? DEFAULTS.enterContinuesLists,
       highlight: user.highlight ?? DEFAULTS.highlight,
       styles,
     };
@@ -122,7 +126,11 @@ function apply(editor: Editor, edit: Edit): void {
   }
 }
 
-function patchInput(editor: Editor, kb: { matches(data: string, id: string): boolean }): void {
+function patchInput(
+  editor: Editor,
+  kb: { matches(data: string, id: string): boolean },
+  enterContinues: boolean,
+): void {
   const orig = editor.handleInput.bind(editor);
   let pasting = false;
   const cursor = () => {
@@ -163,6 +171,10 @@ function patchInput(editor: Editor, kb: { matches(data: string, id: string): boo
           }
           return apply(editor, edit);
         }
+      }
+      if (enterContinues) {
+        const edit = onNewline(c.lines, c.row, c.col);
+        if (edit) return apply(editor, edit);
       }
       return orig(data);
     }
@@ -232,7 +244,7 @@ export default function (pi: ExtensionAPI): void {
         ctx.ui.notify("pi-markdown-editor doesn't support this editor; it is off.", "warning");
         return editor as ReturnType<Factory>;
       }
-      if (config.lists) patchInput(editor, keybindings);
+      if (config.lists) patchInput(editor, keybindings, config.enterContinuesLists);
       if (config.highlight) patchRender(editor, ctx.ui, config);
       return editor as ReturnType<Factory>;
     };
