@@ -1,7 +1,7 @@
 {
   "name": "pi-markdown-editor",
-  "version": "0.1.0",
-  "description": "Markdown help for pi's prompt editor: list continuation (-, 1., [ ], >) with Shift+Enter, Tab nesting, and colors for headings, bold, italic, code and links. Composes with pi-autopair and pi-vim-editor.",
+  "version": "0.1.1",
+  "description": "Markdown help for pi's prompt editor: Enter continues lists (-, 1., [ ], >), Tab nests, and colors for headings, bold, italic, code and links. Composes with pi-autopair and pi-vim-editor.",
   "type": "module",
   "keywords": [
     "pi-package",
