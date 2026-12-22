@@ -1,0 +1,17 @@
+{
+  "name": "pi-markdown-editor",
+  "version": "0.1.0",
+  "description": "Markdown help for pi's prompt editor: list continuation (-, 1., [ ], >) with Shift+Enter, Tab nesting, and colors for headings, bold, italic, code and links. Composes with pi-autopair and pi-vim-editor.",
+  "type": "module",
+  "keywords": ["pi-package", "pi-extension", "markdown", "editor", "lists", "syntax-highlighting", "vim"],
+  "author": "Gustavo Muniz dos Anjos",
+  "license": "MIT",
+  "files": ["extensions", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=22.18" },
+  "scripts": { "test": "node --test test/" },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "pi": { "extensions": ["./extensions/markdown-editor.ts"] }
+}
