@@ -24,7 +24,7 @@ Headings, `**bold**`, `*italic*`, `` `code` ``, `~~strike~~`, `[links](url)`, qu
 ## Install
 
 ```sh
-pi install npm:pi-markdown-editor        # or: pi install git:github.com/<user>/pi-markdown-editor
+pi install npm:pi-markdown-editor        # or: pi install git:github.com/Guztaver/pi-markdown-editor
 ```
 
 It decorates whatever editor is active, so order matters in `~/.pi/agent/settings.json` → `packages`:
